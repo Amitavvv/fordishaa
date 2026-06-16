@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Disha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBEEF0;
+    --paper-deep: #F6DEE3;
+    --ink: #3A2A2E;
+    --ink-soft: #7A5A60;
+    --rose: #C9697B;
+    --sage: #7C9A82;
+    --line: #E8BFC9;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  .section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8vh 8vw;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'Karla', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.1s;
+  }
+
+  /* HERO */
+  #hero {
+    background: var(--paper);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .drift {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: drift 16s ease-in-out infinite;
+  }
+
+  .drift-1 {
+    width: 280px; height: 280px;
+    background: var(--rose);
+    top: 8%; left: 8%;
+    animation-delay: 0s;
+  }
+
+  .drift-2 {
+    width: 220px; height: 220px;
+    background: var(--sage);
+    bottom: 10%; right: 10%;
+    animation-delay: -6s;
+  }
+
+  .drift-3 {
+    width: 160px; height: 160px;
+    background: var(--rose);
+    top: 55%; left: 70%;
+    opacity: 0.2;
+    animation-delay: -3s;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.08); }
+    66% { transform: translate(-15px, 20px) scale(0.95); }
+  }
+
+  .hero-title {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.3s;
+  }
+
+  .hero-sub {
+    font-family: 'Karla', sans-serif;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  .scroll-hint {
+    margin-top: 5rem;
+    font-family: 'Karla', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards, bob 2.4s ease-in-out infinite;
+    animation-delay: 1s, 1s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* LETTER SECTIONS */
+  .letter {
+    max-width: 620px;
+    text-align: left;
+  }
+
+  .letter p {
+    font-size: clamp(1.05rem, 2.4vw, 1.28rem);
+    margin: 0 0 1.3rem 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .letter p.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .letter em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--line);
+    margin: 0 auto 3rem auto;
+  }
+
+  /* SIGNATURE INTERACTIVE MOMENT */
+  #moment {
+    background: var(--paper-deep);
+    text-align: center;
+  }
+
+  .moment-box {
+    max-width: 520px;
+  }
+
+  .moment-label {
+    font-family: 'Karla', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+
+  .toggle-stage {
+    position: relative;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pulse-ring {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    opacity: 0;
+    animation: pulse 2.6s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.45; }
+    100% { transform: scale(1.55); opacity: 0; }
+  }
+
+  .bubble {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Karla', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    background: var(--paper);
+    transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bubble:hover { transform: scale(1.06); }
+  .bubble:active { transform: scale(0.96); }
+
+  .bubble.blocked {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .bubble.unblocked {
+    background: var(--sage);
+    color: var(--paper);
+    border-color: var(--sage);
+  }
+
+  .moment-caption {
+    margin-top: 1.6rem;
+    font-family: 'Karla', sans-serif;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    min-height: 1.4em;
+  }
+
+  /* CLOSING */
+  #closing {
+    background: var(--paper);
+    text-align: center;
+  }
+
+  .closing-title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .closing-title.visible { opacity: 1; transform: translateY(0); }
+
+  .closing-sub {
+    font-family: 'Karla', sans-serif;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    margin-bottom: 2.6rem;
+  }
+
+  .signature {
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+    margin-top: 3rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    font-family: 'Karla', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.6;
+  }
+
+  /* SCROLL PROGRESS THREAD */
+  .thread-track {
+    position: fixed;
+    right: 22px;
+    top: 12vh;
+    bottom: 12vh;
+    width: 2px;
+    background: var(--line);
+    z-index: 10;
+  }
+
+  .thread-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--rose);
+    height: 0%;
+    transition: height 0.1s linear;
+  }
+
+  @media (max-width: 700px) {
+    .thread-track { display: none; }
+  }
+
+  .divider {
+    transition: transform 0.6s ease, opacity 0.6s ease;
+  }
+
+  /* FLOWERS */
+  .flower {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .flower svg { width: 100%; height: 100%; display: block; }
+
+  .sway {
+    animation: sway 6s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  .sway-slow {
+    animation: sway 9s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .bob-float {
+    animation: bobFloat 5s ease-in-out infinite;
+  }
+
+  @keyframes bobFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* CHARMS / SPARKLES */
+  .charm {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    animation: charmRise linear infinite;
+  }
+
+  @keyframes charmRise {
+    0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.6); opacity: 0; }
+    10% { opacity: 0.8; }
+    50% { transform: translateY(-50vh) translateX(20px) rotate(180deg) scale(1); opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100vh) translateX(-10px) rotate(360deg) scale(0.5); opacity: 0; }
+  }
+
+  .petal-fall {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    top: -40px;
+    animation: petalFall linear infinite;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.85; }
+    100% { transform: translateY(110vh) translateX(60px) rotate(340deg); opacity: 0; }
+  }
+
+  .clickable-flower {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .clickable-flower:hover {
+    transform: scale(1.08) translateY(-3px);
+  }
+
+  .clickable-flower.blooming .tulip-head,
+  .clickable-flower.blooming .lily-head {
+    animation: bloomPulse 0.6s ease;
+  }
+
+  @keyframes bloomPulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  .click-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 6;
+    animation: burstOut 0.9s ease-out forwards;
+  }
+
+  @keyframes burstOut {
+    0% { transform: translate(0,0) scale(0.4) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(1) rotate(var(--br)); opacity: 0; }
+  }
+
+  /* CURSOR GLOW */
+  .cursor-glow {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(circle, rgba(201,123,130,0.13), rgba(124,154,130,0.06) 50%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cursor-glow { opacity: 1; }
+  }
+
+  /* CLICK RIPPLE */
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    border: 1.5px solid var(--rose);
+    pointer-events: none;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    animation: rippleOut 1s ease-out forwards;
+  }
+
+  @keyframes rippleOut {
+    0% { width: 0; height: 0; opacity: 0.7; }
+    100% { width: 220px; height: 220px; opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="thread-track"><div class="thread-fill" id="threadFill"></div></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="tulipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8A2A8"/>
+      <stop offset="55%" stop-color="#C97B82"/>
+      <stop offset="100%" stop-color="#A85B63"/>
+    </linearGradient>
+    <linearGradient id="tulipGradLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2C2C6"/>
+      <stop offset="100%" stop-color="#D98F95"/>
+    </linearGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E8265"/>
+      <stop offset="50%" stop-color="#7C9A82"/>
+      <stop offset="100%" stop-color="#5E8265"/>
+    </linearGradient>
+    <radialGradient id="lilyCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E8A23A"/>
+      <stop offset="100%" stop-color="#C97B82"/>
+    </radialGradient>
+    <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="70%" stop-color="#FBF6EE"/>
+      <stop offset="100%" stop-color="#F2C2C6"/>
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2B2B2E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+</svg>
+
+<section id="hero" class="section">
+  <div class="drift drift-1"></div>
+  <div class="drift drift-2"></div>
+  <div class="drift drift-3"></div>
+
+  <div class="flower sway clickable-flower" data-flower="1" style="width:78px; height:130px; left:5%; bottom:0;">
+    <svg viewBox="0 0 70 120" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <path d="M35 120 C33 95 30 70 36 48" stroke="url(#stemGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M35 75 C24 70 14 78 14 92 C14 100 26 99 35 90" fill="#6B8E70"/>
+      <path d="M36 80 C47 74 58 82 58 95 C58 102 47 102 36 92" fill="#5E8265"/>
+      <g class="tulip-head">
+        <path d="M35 14 Q16 26 21 52 Q26 42 35 56 Q30 38 35 14" fill="url(#tulipGrad)"/>
+        <path d="M35 14 Q54 26 49 52 Q44 42 35 56 Q40 38 35 14" fill="url(#tulipGrad)"/>
+        <path d="M35 10 Q24 28 35 58 Q46 28 35 10" fill="url(#tulipGradLight)"/>
+        <path d="M35 16 Q31 30 35 50" stroke="#A85B63" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M35 16 Q39 30 35 50" stroke="#A85B63" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flower sway-slow clickable-flower" data-flower="2" style="width:60px; height:108px; right:7%; bottom:0; animation-delay: -2s;">
+    <svg viewBox="0 0 70 120" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <path d="M35 120 C37 98 32 75 35 52" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M35 80 C25 76 16 84 16 96 C16 102 27 101 35 93" fill="#5E8265"/>
+      <g class="tulip-head">
+        <path d="M35 18 Q18 29 22 52 Q27 43 35 55 Q31 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 18 Q52 29 48 52 Q43 43 35 55 Q39 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 14 Q25 30 35 57 Q45 30 35 14" fill="url(#tulipGradLight)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flower bob-float clickable-flower" data-flower="3" style="width:74px; height:74px; left:13%; top:12%; animation-delay: -1.5s;">
+    <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <line x1="45" y1="45" x2="45" y2="86" stroke="#5E8265" stroke-width="2.5"/>
+      <g class="lily-head">
+        <path d="M45 45 C32 20 12 18 10 34 C9 46 28 50 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C58 20 78 18 80 34 C81 46 62 50 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C28 32 24 12 40 8 C52 6 53 26 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C62 32 66 12 50 8 C38 6 37 26 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C36 58 36 74 45 74 C54 74 54 58 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <circle cx="45" cy="45" r="6" fill="url(#lilyCenter)"/>
+        <line x1="45" y1="45" x2="38" y2="36" stroke="#A85B63" stroke-width="1.4"/>
+        <line x1="45" y1="45" x2="52" y2="36" stroke="#A85B63" stroke-width="1.4"/>
+        <line x1="45" y1="45" x2="45" y2="33" stroke="#A85B63" stroke-width="1.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flower bob-float clickable-flower" data-flower="4" style="width:54px; height:54px; right:15%; top:18%; animation-delay: -3.4s;">
+    <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <line x1="45" y1="45" x2="45" y2="86" stroke="#5E8265" stroke-width="2.5"/>
+      <g class="lily-head">
+        <path d="M45 45 C32 20 12 18 10 34 C9 46 28 50 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C58 20 78 18 80 34 C81 46 62 50 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C28 32 24 12 40 8 C52 6 53 26 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C62 32 66 12 50 8 C38 6 37 26 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <path d="M45 45 C36 58 36 74 45 74 C54 74 54 58 45 45" fill="url(#lilyPetal)" stroke="#E0B3B8" stroke-width="0.8"/>
+        <circle cx="45" cy="45" r="6" fill="url(#lilyCenter)"/>
+        <line x1="45" y1="45" x2="38" y2="36" stroke="#A85B63" stroke-width="1.4"/>
+        <line x1="45" y1="45" x2="52" y2="36" stroke="#A85B63" stroke-width="1.4"/>
+        <line x1="45" y1="45" x2="45" y2="33" stroke="#A85B63" stroke-width="1.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="eyebrow">for Disha</div>
+  <h1 class="hero-title">I'm sorry.</h1>
+  <p class="hero-sub">— Amitav</p>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<section class="section">
+  <div class="letter" id="letter1">
+    <p>You went quiet for a week.</p>
+    <p>And I didn't know why — I just knew something was wrong, and that you weren't telling me.</p>
+    <p>So I started guessing. And guessing turned into overthinking, and overthinking turned into something I couldn't carry well.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="divider"></div>
+  <div class="letter" id="letter2">
+    <p>Something just snapped in me, and I blocked you. That wasn't fair to either of us — it was me reacting from hurt, not thinking it through.</p>
+    <p>You called anyway. I unblocked you. We talked.</p>
+    <p>You told me you felt like everyone leaves you the same way. And I do believe you — I just wish I'd known I could've been there too, in whatever way you needed.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="divider"></div>
+  <div class="letter" id="letter3">
+    <p>When you said you didn't want to talk to me anymore, I felt relief mixed with panic — relief that you'd finally said <em>something</em>, panic that it might be the last thing you'd say to me.</p>
+    <p>You're the closest friend I've had in the last six months. That's not a small thing to me. You mean a lot, and I don't want to lose this over a week of silence and a moment of my own bad reaction.</p>
+  </div>
+</section>
+
+<section id="moment" class="section">
+  <div class="moment-box">
+    <div class="moment-label">what actually happened tonight</div>
+    <div class="toggle-stage">
+      <div class="pulse-ring" id="pulseRing"></div>
+      <div class="bubble blocked" id="bubble" onclick="toggleBubble()">blocked</div>
+    </div>
+    <div class="moment-caption" id="bubbleCaption">tap it</div>
+  </div>
+</section>
+
+
+<section id="closing" class="section">
+  <div class="flower sway clickable-flower" data-flower="5" style="width:58px; height:96px; left:6%; bottom:5%; animation-delay:-1s;">
+    <svg viewBox="0 0 70 120" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <path d="M35 120 C33 95 30 70 36 48" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M35 80 C25 76 16 84 16 96 C16 102 27 101 35 93" fill="#5E8265"/>
+      <g class="tulip-head">
+        <path d="M35 18 Q18 29 22 52 Q27 43 35 55 Q31 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 18 Q52 29 48 52 Q43 43 35 55 Q39 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 14 Q25 30 35 57 Q45 30 35 14" fill="url(#tulipGradLight)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="flower sway-slow clickable-flower" data-flower="6" style="width:58px; height:96px; right:6%; bottom:5%; animation-delay:-3s;">
+    <svg viewBox="0 0 70 120" xmlns="http://www.w3.org/2000/svg" filter="url(#softShadow)">
+      <path d="M35 120 C37 98 32 75 35 52" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M35 80 C45 76 54 84 54 96 C54 102 43 101 35 93" fill="#5E8265"/>
+      <g class="tulip-head">
+        <path d="M35 18 Q18 29 22 52 Q27 43 35 55 Q31 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 18 Q52 29 48 52 Q43 43 35 55 Q39 38 35 18" fill="url(#tulipGrad)"/>
+        <path d="M35 14 Q25 30 35 57 Q45 30 35 14" fill="url(#tulipGradLight)"/>
+      </g>
+    </svg>
+  </div>
+  <h2 class="closing-title" id="closingTitle">I'm sorry, Disha.</h2>
+  <p class="closing-sub">For blocking you instead of just talking it through.<br>For not giving you the space to be quiet without me spiraling.<br>For making a hard week harder.</p>
+  <div class="letter" style="text-align:center; max-width: 560px;">
+    <p style="text-align:center;">I'm not asking you to explain everything right now. I just want you to know I'm still here, I still care, and I'd rather sit with you through the hard stuff than guess at it from a distance.</p>
+  </div>
+  <p class="signature">— Amitav</p>
+</section>
+
+<footer>made with care, for one person only</footer>
+
+<script>
+  // Fade-in letter paragraphs on scroll
+  const paragraphs = document.querySelectorAll('.letter p');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentElement.children);
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), idx * 150);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  paragraphs.forEach(p => observer.observe(p));
+
+  // Signature interactive moment
+  let isBlocked = true;
+  function toggleBubble() {
+    const bubble = document.getElementById('bubble');
+    const caption = document.getElementById('bubbleCaption');
+    if (isBlocked) {
+      bubble.textContent = 'unblocked';
+      bubble.classList.remove('blocked');
+      bubble.classList.add('unblocked');
+      caption.textContent = "you called, and I let you back in — I'm glad I did";
+    } else {
+      bubble.textContent = 'blocked';
+      bubble.classList.remove('unblocked');
+      bubble.classList.add('blocked');
+      caption.textContent = "that's the moment I regret — not you, just my reaction";
+    }
+    isBlocked = !isBlocked;
+  }
+
+  // Scroll progress thread
+  const threadFill = document.getElementById('threadFill');
+  function updateThread() {
+    const scrolled = window.scrollY;
+    const max = document.body.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (scrolled / max) * 100 : 0;
+    threadFill.style.height = pct + '%';
+  }
+  window.addEventListener('scroll', updateThread);
+  updateThread();
+
+  // Divider reveal with slight scale/rotate for life
+  const dividers = document.querySelectorAll('.divider');
+  dividers.forEach(d => {
+    d.style.opacity = '0';
+    d.style.transform = 'scaleX(0.3)';
+  });
+  const dividerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'scaleX(1)';
+        dividerObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  dividers.forEach(d => dividerObserver.observe(d));
+
+  // Photo frame and closing title fade-in
+  const fadeTargets = [document.getElementById('closingTitle')];
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  fadeTargets.forEach(t => t && fadeObserver.observe(t));
+
+  // Floating petals across the whole page
+  const petalSVGs = [
+    `<svg viewBox="0 0 30 30" width="22" height="22"><path d="M15 2 C22 8 22 18 15 28 C8 18 8 8 15 2" fill="#C97B82" opacity="0.65"/></svg>`,
+    `<svg viewBox="0 0 30 30" width="18" height="18"><path d="M15 3 C21 9 20 17 15 27 C10 17 9 9 15 3" fill="#D98F95" opacity="0.6"/></svg>`,
+    `<svg viewBox="0 0 30 30" width="20" height="20"><circle cx="15" cy="15" r="3" fill="#C97B82" opacity="0.7"/><path d="M15 15 C10 8 6 8 6 14 C6 18 11 18 15 15" fill="#FBF6EE" stroke="#C97B82" stroke-width="1" opacity="0.8"/></svg>`
+  ];
+
+  function spawnPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal-fall';
+    el.innerHTML = petalSVGs[Math.floor(Math.random() * petalSVGs.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    const duration = 9 + Math.random() * 6;
+    el.style.animationDuration = duration + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000 + 200);
+  }
+
+  function spawnCharm() {
+    const el = document.createElement('div');
+    el.className = 'charm';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.bottom = '-20px';
+    el.style.fontSize = (10 + Math.random() * 10) + 'px';
+    el.textContent = ['✦', '✧', '⋆'][Math.floor(Math.random() * 3)];
+    el.style.color = Math.random() > 0.5 ? '#C97B82' : '#7C9A82';
+    const duration = 7 + Math.random() * 5;
+    el.style.animationDuration = duration + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000 + 200);
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    setInterval(spawnPetal, 1800);
+    setInterval(spawnCharm, 1200);
+    spawnPetal();
+    spawnCharm();
+  }
+
+  // Cursor glow follows pointer
+  const cursorGlow = document.getElementById('cursorGlow');
+  let glowX = window.innerWidth / 2, glowY = window.innerHeight / 2;
+  let targetX = glowX, targetY = glowY;
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+  });
+  function animateGlow() {
+    glowX += (targetX - glowX) * 0.12;
+    glowY += (targetY - glowY) * 0.12;
+    cursorGlow.style.left = glowX + 'px';
+    cursorGlow.style.top = glowY + 'px';
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // Click ripple anywhere on the page
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.clickable-flower') || e.target.closest('.bubble')) return;
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 1050);
+  });
+  const burstColors = ['#C97B82', '#D98F95', '#7C9A82', '#E8A23A'];
+  document.querySelectorAll('.clickable-flower').forEach(flower => {
+    flower.addEventListener('click', (e) => {
+      flower.classList.remove('blooming');
+      requestAnimationFrame(() => flower.classList.add('blooming'));
+
+      const rect = flower.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const count = prefersReducedMotion ? 0 : 8;
+
+      for (let i = 0; i < count; i++) {
+        const burst = document.createElement('div');
+        burst.className = 'click-burst';
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = 40 + Math.random() * 50;
+        burst.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+        burst.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+        burst.style.setProperty('--br', (Math.random() * 360) + 'deg');
+        burst.style.left = cx + 'px';
+        burst.style.top = cy + 'px';
+        const size = 8 + Math.random() * 6;
+        burst.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><path d="M10 2 C15 6 15 14 10 18 C5 14 5 6 10 2" fill="${burstColors[i % burstColors.length]}"/></svg>`;
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 950);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
